@@ -1,0 +1,329 @@
+/* AutoEngine Content Script Styles */
+.ae-fab-container {
+    position: absolute;
+    z-index: 2147483646;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    animation: ae-fade-in 0.2s ease-out;
+}
+
+.ae-fab-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    border: 2px solid white;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    color: white;
+    font-size: 18px;
+    padding: 0;
+}
+
+.ae-fab-btn:hover {
+    transform: scale(1.15);
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.5);
+}
+
+/* Inline Editor Modal */
+.ae-inline-editor {
+    position: absolute;
+    z-index: 2147483647;
+    width: 340px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.2);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    animation: ae-slide-in 0.25s ease-out;
+    overflow: hidden;
+}
+
+.ae-editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: white;
+    cursor: grab;
+    user-select: none;
+}
+
+.ae-editor-header.ae-draggable:active {
+    cursor: grabbing;
+}
+
+.ae-editor-title {
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ae-editor-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.ae-editor-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.ae-editor-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ae-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ae-field-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6b7280;
+}
+
+.ae-select,
+.ae-textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    background: white;
+    transition: all 0.2s;
+    box-sizing: border-box;
+}
+
+.ae-select:focus,
+.ae-textarea:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.ae-textarea {
+    resize: none;
+    min-height: 70px;
+}
+
+.ae-generate-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.ae-generate-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+}
+
+.ae-generate-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.ae-result-area {
+    background: #f9fafb;
+    border-radius: 10px;
+    padding: 12px;
+    animation: ae-fade-in 0.2s ease;
+}
+
+.ae-result-text {
+    font-size: 13px;
+    color: #1f2937;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    max-height: 120px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+}
+
+.ae-result-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.ae-action-btn {
+    flex: 1;
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.ae-action-btn.primary {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: white;
+    border: none;
+}
+
+.ae-action-btn.secondary {
+    background: white;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+}
+
+.ae-action-btn:hover {
+    transform: translateY(-1px);
+}
+
+.ae-error {
+    color: #ef4444;
+    font-size: 12px;
+    text-align: center;
+    padding: 8px;
+    background: #fef2f2;
+    border-radius: 8px;
+}
+
+.ae-loader {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: ae-spin 0.8s linear infinite;
+}
+
+@keyframes ae-fade-in {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes ae-slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ae-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Platform Badge */
+.ae-platform-badge {
+    background: rgba(255, 255, 255, 0.25);
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-left: auto;
+    margin-right: 8px;
+}
+
+/* Context Preview */
+.ae-context-preview {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    border: 1px solid #bae6fd;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 4px;
+}
+
+.ae-context-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #0369a1;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.ae-context-text {
+    font-size: 12px;
+    color: #0c4a6e;
+    line-height: 1.4;
+    max-height: 80px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+}
+
+/* Quick Actions */
+.ae-quick-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.ae-quick-btn {
+    flex: 1;
+    min-width: 70px;
+    padding: 6px 10px;
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+}
+
+.ae-quick-btn:hover {
+    background: #e5e7eb;
+    transform: translateY(-1px);
+}
+
+/* Regenerate Button */
+.ae-regenerate-btn {
+    flex: 0.8 !important;
+}
